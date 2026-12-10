@@ -26,7 +26,7 @@ Same rules as P2, and they are 20 of the 100 points per person:
 | **Zaid** | §4.1 to §4.4 (what we tested and why, partitions, inventory with oracles, results) | Re-runs `pytest` after Ahmad's fix and updates the numbers | Daniel |
 | **Daniel** | §5 Traceability (5.1 matrix with code line and test, 5.2 gap analysis), §6 Limitations | Appendix C (repository map) | Omor |
 | **Omor** | §4.5 Two numbers, §4.6 What the suite cannot catch, §4.7 Known defects | (Backup if Omor is unavailable: Zaid) | John |
-| **Everyone** | Your own §8 entry and §9 row | Join the video recording session (Friday 6 PM) | |
+| **Everyone** | Your own §8 entry and §9 row | Join the video recording session (time to be agreed) | |
 
 ## Timeline (Friday, Dec 11)
 
@@ -35,14 +35,13 @@ Same rules as P2, and they are 20 of the 100 points per person:
 | **11 AM** | Everyone has pulled `main` and can run `pytest`. Ahmad's D1/D2 fix PR is open |
 | **3 PM** | Every section PR is open. Erik has run the clean clone (Appendix B) |
 | **5 PM** | Every PR is reviewed and merged |
-| **6 PM** | **Everyone together on one call:** record the 5 to 7 minute demo, then each member's 2-minute segment |
-| **8 PM** | Video uploaded to UT Dallas Box or OneDrive; link shared with the instructor |
+| **Agreed time, before 10 PM** | **Everyone together on one call:** record the 5 to 7 minute demo, then each member's 2-minute segment; video uploaded to UT Dallas Box or OneDrive |
 | **10 PM** | John assembles the PDF (video link on page 1), commits it to `/docs/p3`, tags `p3` |
 | **11 PM** | John uploads the PDF to Canvas. One upload only |
 
 ## The video (about 5 to 7 minutes, then about 2 minutes per member)
 
-Recorded **together, in one session, on Friday at 6 PM** (one call, John shares his screen and records). The
+Recorded **together, in one session** (one call, John shares his screen and records); the time is agreed in the team chat. The
 report sections are done asynchronously before then; come to the session with your section merged and your
 2-minute segment thought through.
 
