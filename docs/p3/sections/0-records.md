@@ -31,6 +31,11 @@
 
 ## 0.4 Changes since P2
 
+P2 scored 44/48 for the team. The feedback named four assembly problems; each has a row below.
+
 | P2 feedback or finding | What we changed | Where to see it |
 |---|---|---|
-| | | |
+| Section 9.2 said no S-01 results were available while section 8 reported them in full: two sections of one baseline contradicted each other | Sections that depend on others (traceability, testing, limitations) are written from `main` after the sections they cite are merged, and every figure in the report (p50 8.59 s, p95 13.26 s, 0/100 within 5 s, test counts, coverage) comes from one source file, `docs/p3/TEST_EVIDENCE.md` or `spikes/S-01-latency/summary.txt` | §2.1, §4.4, §5.1, §6 |
+| The 9.1 preamble said it was written against unmerged branches, with object names that "still need reconciliation" | The P3 matrix in §5.1 names only files, lines and tests that exist on `main` at the `p3` tag; the review of each section PR checks the names against the code | §5.1; PR reviews listed in 0.2 |
+| An internal note to the team was left in 6.5 ("...should be checked for exact spelling before the team assembles its PDF") | The P3 build (`docs/p3/build_pdf.py --final`) refuses to produce the PDF while a section, a member's entry or the video link is missing or a placeholder remains, and the assembler reads the full PDF before it is tagged | `docs/p3/build_pdf.py`; this PDF |
+| QAS-01 kept the 5.0 s target that our own spike S-01 disproved, with no change request raised | Change raised: QR-01 / QAS-01 stays as the requirement, and is now recorded as **not met** with the S-01 evidence instead of being carried silently. Changing the measure (for example, time to the first visible words) is listed as the first next step rather than lowering the number to fit the result | §2.1 (QR-01: No), §2.2, §5.1 (QR-01: NOT IMPLEMENTED / NO EVIDENCE of meeting it), §6 |

@@ -46,7 +46,7 @@ MEMBERS = [  # name, NetID, GitHub username, file stem for 8-9-<stem>.md
 ]
 
 PLACEHOLDER = re.compile(r"\[(?:TBD|TODO|NOT [A-Z ]+|COUNTS|PR #\[?n\]?|Member \d|placeholder)\]|Your Name|"
-                         r"Example . delete", re.I)
+                         r"Example . delete|before the team assembles|still need(?:s)? reconciliation|should be checked for", re.I)
 
 CSS = """
 @page { size: Letter; margin: 0.8in 0.75in; }
