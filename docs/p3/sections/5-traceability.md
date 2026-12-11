@@ -26,3 +26,22 @@ Each row carries a requirement from section 3, or an architecture decision from 
 | (none) | Course grades and assignment grades shown to the student | Not in any P2 design element or requirement | `lms.py:76-82` (current course grade), `lms.py:93` and `lms.py:102` (each assignment's grade); `agent.py:23` tells the model to report grades | Returned by the tools and seen in the demo; no requirement in section 3 asks for grades | ORPHAN |
 
 Status words: OK (requirement, design, code and evidence agree) · PARTIAL (built, but not fully) · DRIFTS (the code does something the design did not say) · ORPHAN (code with no requirement behind it) · NOT IMPLEMENTED · NO EVIDENCE (it may work; nothing shows that it does).
+
+## 5.2 Gap analysis
+
+Section 2.1 asks a different question: whether each requirement was delivered. So QR-01 and QR-03 are "No" there, because the measured target is not met, and PARTIAL here, because the code path exists but falls short.
+
+| ID | What the gap is | What it means for the user, and what we would do next |
+|---|---|---|
+| FR-02 | Courses are limited to the token user's enrolment, but nobody checks who the caller is | Correct for one test student, wrong for a class: every caller sees that student's courses. Next: LTI 1.3 sign-in with each student's own token (Q6) |
+| FR-03 | Tools and instructions point the model at course material, but nothing tests a real answer | A confident wrong answer is indistinguishable from a right one. Next: the 100-question answer key from QR-04, scored on real answers |
+| FR-05 | Each course is sorted (T3, T4), but the order across courses is left to the model, and `MockLMS` does not sort | With two courses, the nearest deadline may not come first. Next: one cross-course list sorted in the adapter, with a test that mixes two courses |
+| FR-06 | No seven-day filter exists; the model works out the week from the dates | "What's due this week?" can leave out an assignment due in 6 days. Next: a due-within-7-days filter with boundary tests (see section 6) |
+| FR-07 | LMS errors reach the model, and the model writes what the student reads | The student usually gets a sensible message, but nothing guarantees it says the data is unavailable rather than guessing. Next: a fixed error message from the server for LMS failures, with a test |
+| FR-08 | The tutor instructions allow quizzing, but there is no practice-question feature or test | Practice questions work only if the student asks in the right way. Next: a practice mode that returns five questions from one course, tested for relevance |
+| QR-01 | S-01: p95 13.26 s against 5 s | The typical answer takes 8.59 s, and 1 in 20 takes over 13 s. Next: stream the first words, use lower effort for simple questions, re-run S-01 (Q5) |
+| QR-02 | The usability test with 10 first-time students was not run | We do not know whether new students find the bubble and their assignments in 60 s. Next: run the test as written in section 3 |
+| QR-03 | The chat API serves anonymous callers (D3, T23) | Only safe with test data on a private machine. Next: LTI 1.3 sign-in, then T23 must pass |
+| QR-04 | No 100-question evaluation exists | Accuracy is unmeasured. Next: write the question set and answer key from the CS101 course and score the agent against it |
+| ADR-05 | The "student's own credential" part holds; the LTI 1.3 sign-in it planned for P3 was not built | Same effect as QR-03. Next: the LTI launch, and a way to get the student's Moodle token after it (Q6) |
+| (none) | Grades are returned and shown with no requirement behind them | Grades are the most sensitive record the agent touches, and they leave our machine for the AI provider (R8). Next: either write the requirement and include grades in the privacy review, or remove them from the tools |
