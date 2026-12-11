@@ -1,0 +1,28 @@
+{
+  "run_utc": "2026-12-11T02:33:48.302910+00:00",
+  "report_date_central": "2026-12-10",
+  "source_branch": "tests/p3-suite",
+  "source_commit": "7ee5b5f82d3929eb4d259a0f51735b1b66df9b5c",
+  "main_baseline_commit": "73f1525",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "normal_command": "python -m pytest -ra --junitxml=pytest.xml",
+  "normal_exit_code": 0,
+  "results": {
+    "functions": 23,
+    "collected_cases": 29,
+    "passed": 26,
+    "xfailed": 3,
+    "unexpected_failures": 0,
+    "errors": 0
+  },
+  "diagnostic_command": "python -m pytest tests/test_lms_moodle.py::test_T3_assignments_listed_in_ascending_due_date tests/test_lms_moodle.py::test_T4_undated_assignments_come_after_dated_ones tests/test_server.py::test_T23_chat_api_does_not_check_who_is_calling --runxfail -ra",
+  "diagnostic_exit_code": 1,
+  "diagnostic_expected_failures": [
+    "T3/D1",
+    "T4/D2",
+    "T23/D3"
+  ],
+  "external_services": "None: suite uses stubbed Moodle and Claude.",
+  "runtime_seconds": "4.213"
+}

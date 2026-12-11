@@ -1,0 +1,65 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+______________ test_T3_assignments_listed_in_ascending_due_date _______________
+
+fake_moodle = namespace(replies={'mod_assign_get_assignments': {'courses': [{'assignments': [{'id': 1, 'name': 'Late one', 'duedate'...submission_status', 'moodlewsrestformat': 'json', 'assignid': 3}], client=<lms.MoodleLMS object at 0x00000220D22FF560>)
+
+    @pytest.mark.xfail(strict=True, reason="Defect D1: list_my_assignments keeps Moodle's order")
+    def test_T3_assignments_listed_in_ascending_due_date(fake_moodle):
+        """T3 · FR-05: "list assignments in ascending order of due date". Moodle returns them unordered here."""
+        now = int(time.time())
+        _setup_assignments(fake_moodle,
+                           [_assignment(1, "Late one", now + 9 * DAY), _assignment(2, "Early one", now + 1 * DAY),
+                            _assignment(3, "Middle", now + 5 * DAY)],
+                           {1: ("new", 0), 2: ("new", 0), 3: ("new", 0)})
+    
+        names = [a["name"] for a in fake_moodle.client.list_my_assignments(3)]
+    
+>       assert names == ["Early one", "Middle", "Late one"]
+E       AssertionError: assert ['Late one', ...ne', 'Middle'] == ['Early one',...', 'Late one']
+E         
+E         At index 0 diff: 'Late one' != 'Early one'
+E         Use -v to get more diff
+
+tests\test_lms_moodle.py:65: AssertionError
+______________ test_T4_undated_assignments_come_after_dated_ones ______________
+
+fake_moodle = namespace(replies={'mod_assign_get_assignments': {'courses': [{'assignments': [{'id': 1, 'name': 'No date', 'duedate':...submission_status', 'moodlewsrestformat': 'json', 'assignid': 2}], client=<lms.MoodleLMS object at 0x00000220D8296120>)
+
+    @pytest.mark.xfail(strict=True, reason="Defect D2: undated assignments are not moved after dated ones")
+    def test_T4_undated_assignments_come_after_dated_ones(fake_moodle):
+        """T4 · UC-02 alternate flow A2: assignments with no due date are listed after all dated ones."""
+        now = int(time.time())
+        _setup_assignments(fake_moodle,
+                           [_assignment(1, "No date", 0), _assignment(2, "Dated", now + DAY)],
+                           {1: ("new", 0), 2: ("new", 0)})
+    
+        names = [a["name"] for a in fake_moodle.client.list_my_assignments(3)]
+    
+>       assert names == ["Dated", "No date"]
+E       AssertionError: assert ['No date', 'Dated'] == ['Dated', 'No date']
+E         
+E         At index 0 diff: 'No date' != 'Dated'
+E         Use -v to get more diff
+
+tests\test_lms_moodle.py:78: AssertionError
+_______________ test_T23_chat_api_does_not_check_who_is_calling _______________
+
+client = <starlette.testclient.TestClient object at 0x00000220D86F91F0>
+
+    @pytest.mark.xfail(strict=True, reason="Defect D3: no sign-in on the chat API (CH-10)")
+    def test_T23_chat_api_does_not_check_who_is_calling(client):
+        """T23 · QR-03 / QAS-02: an unauthenticated caller must be denied. Known gap (CH-10): the prototype has no
+        sign-in, so this test documents the defect and is expected to fail until LTI 1.3 is built."""
+        r = client.post("/api/chat", json={"message": "What is my grade?"})  # no credentials at all
+    
+>       assert r.status_code in (401, 403)
+E       assert 200 in (401, 403)
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_server.py:64: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_lms_moodle.py::test_T3_assignments_listed_in_ascending_due_date
+FAILED tests/test_lms_moodle.py::test_T4_undated_assignments_come_after_dated_ones
+FAILED tests/test_server.py::test_T23_chat_api_does_not_check_who_is_calling
+3 failed in 4.28s
