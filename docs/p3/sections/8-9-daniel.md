@@ -1,0 +1,7 @@
+## 8 Daniel Habib
+
+For P3 I wrote section 5, the traceability matrix (18 rows, each carried from the requirement or decision to the file and line and the test, with a status) and its gap analysis, section 6 on limitations, and Appendix C, the repository map. They are in `docs/p3/sections/5-traceability.md`, `6-limitations.md` and `appendix-c.md`, in PR #18. I reviewed Omor's PR #19 (sections 4.5 to 4.7). In P2 I wrote section 7, the five architecture decision records (PR #2), and the UC-02 scenario table and sequence diagram in 5.2.2 (PR #3). One thing I got wrong and fixed: my first UC-02 scenario table and sequence diagram marked assignments due in the next seven days, which belongs to UC-03, and did not match Erik's use-case steps. Erik pointed it out in a comment on PR #3, and I redrew both to follow his steps exactly, 18 rows and 18 messages (commits `19f1888` and `aa28138`).
+
+## 9
+
+| Daniel Habib | Claude (Claude Code, Claude Opus 5.5), Nov to Dec 2026 | Drafted sections 5, 6 and Appendix C, this entry, my video lines and my review of PR #19, and in P2 section 7 and 5.2.2; made the commits in PRs #2, #3 and #18, each with a Claude co-author line | Ran `pytest` (26 passed, 3 expected failures; 28 and 1 with PR #17's fix); checked every file:line, test ID and commit hash in 5.1 against the repository with a script; checked every status against Erik's section 2.1 and the test evidence; corrected a latency sentence in 5.2 that overstated the spike's numbers; for the PR #19 review, re-ran coverage and read each test it cites |
