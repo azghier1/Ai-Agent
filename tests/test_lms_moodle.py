@@ -51,7 +51,6 @@ def test_T2_submission_status_reported_per_assignment(fake_moodle):
     assert result == {"Lab": "submitted", "Quiz": "new"}
 
 
-@pytest.mark.xfail(strict=True, reason="Defect D1: list_my_assignments keeps Moodle's order")
 def test_T3_assignments_listed_in_ascending_due_date(fake_moodle):
     """T3 · FR-05: "list assignments in ascending order of due date". Moodle returns them unordered here."""
     now = int(time.time())
@@ -65,7 +64,6 @@ def test_T3_assignments_listed_in_ascending_due_date(fake_moodle):
     assert names == ["Early one", "Middle", "Late one"]
 
 
-@pytest.mark.xfail(strict=True, reason="Defect D2: undated assignments are not moved after dated ones")
 def test_T4_undated_assignments_come_after_dated_ones(fake_moodle):
     """T4 · UC-02 alternate flow A2: assignments with no due date are listed after all dated ones."""
     now = int(time.time())
