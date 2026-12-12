@@ -1,3 +1,7 @@
+## 8 Ahmad Zghier
+
+For P3, I wrote section 3, the implemented system. This covers how to build and run the project from a clean clone, an inventory of every component from my P2 design showing whether each is complete, and where the implementation differs from the original design and why. I also fixed defects D1 and D2: in `lms.py`, the `list_my_assignments` function now sorts assignments by due date and places assignments without a due date last. Tests T3 and T4, which were designed to catch these issues, now pass. You can see it in `docs/p3/sections/3-system.md`, and my defect fixes are in `lms.py`, in pull request #17 (commits `307584a`, `89180f5`, `a8d2997`). My original P2 design is in pull request #5. One thing I got wrong and fixed: the original assignment listing implementation did not properly organize assignments by their deadlines, which could make it difficult for students to identify their upcoming assignment. I corrected the sorting logic and verified the fix using T3 and T4; after the fix, the suite had 28 passing tests and one expected failure.
+
 ## 9
 
 | Ahmad Zghier | ChatGPT (GPT-6.2) | Assisted with D1/D2 implementation, source inspection, §3 documentation, test execution, GitHub PR preparation, and the AI-assisted review of PR #15. | Assistant checked the actual P2 component list and repository source, ran the baseline and repaired pytest suites (26 passed/3 xfailed and 28 passed/1 xfailed), and confirmed the remote code changes. Personal verification by Ahmad is still required. |
