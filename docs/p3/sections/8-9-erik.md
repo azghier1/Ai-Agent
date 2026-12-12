@@ -5,6 +5,4 @@ I completed Sections 2.1 and 2.2 and evaluated all 14 requirements. My work can 
 
 ## 9
 
-| Your Name | Tool and version (or "None") | What it was used for | How the output was verified |
-|---|---|---|---|
 | Erik Sandoval | ChatGPT (GPT-6.2) | Assisted in drafting Section 2, reviewing requirements, verifying results, and troubleshooting Python and Git issues. | Reviewed the report and personally ran pytest, confirming 26 passed and 3 xfailed. |
