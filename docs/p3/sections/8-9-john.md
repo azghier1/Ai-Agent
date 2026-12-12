@@ -1,0 +1,7 @@
+## 8 John Bramlet
+
+I wrote the P3 test suite: tests T1 to T23 in `/tests/` (`test_lms_moodle.py`, `test_agent.py`, `test_server.py`, with stubs for Moodle and Claude in `conftest.py`), and `docs/p3/TEST_EVIDENCE.md`, which the section 4 authors drew on (commit `554a9dd`). Three of the tests failed on first run and found real defects: assignments are not sorted by due date (D1, T3), undated assignments are not listed last (D2, T4), and the chat API accepts callers with no sign-in (D3, T23). I also wrote sections 0, 1 and 7, the P3 work plan (`docs/p3/WORK_PLAN.md`, commits `a0cac64`, `7ee5b5f`), the PDF build script, and I recorded the video. One thing I got wrong and fixed: my first PDF build script for P2 produced a PDF even when sections were missing or still held placeholders. Zaid caught it in his review of PR #6, and I added a `--final` mode that refuses to build in that case, which this P3 build also uses.
+
+## 9
+
+| John Bramlet | Claude (Claude Code, Claude Opus 5.5), Nov to Dec 2026 | Drafted the test suite T1 to T23 and the test evidence; drafted sections 0, 1 and 7, the work plan, the PDF build script and the video script | Ran every test and checked each expected result against the requirement, use-case step or ADR its docstring cites; checked that the three failing tests fail for the stated defect by reading `lms.py` and `server.py`; checked every commit hash cited in section 0 exists |
