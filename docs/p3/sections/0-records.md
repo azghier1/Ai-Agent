@@ -13,12 +13,12 @@
 
 | Team member | What this person produced for P3 (sections and files) | Evidence | Verifiable at |
 |---|---|---|---|
-| John Bramlet | Test suite T1 to T23 in `/tests/` (risk-based, every oracle cites a requirement, use-case step or ADR; found defects D1 to D3); `docs/p3/TEST_EVIDENCE.md`; `docs/p3/WORK_PLAN.md`; sections 0, 1 and 7; the P3 PDF build script; video script and recording | Commits `554a9dd`, `a0cac64`, `7ee5b5f`; the section commits in this branch | github.com/azghier1/Ai-Agent |
-| Erik Sandoval | | | github.com/azghier1/Ai-Agent |
-| Ahmad Zghier | | | github.com/azghier1/Ai-Agent |
-| Zaid Abusamra | | | github.com/azghier1/Ai-Agent |
-| Daniel Habib | | | github.com/azghier1/Ai-Agent |
-| Omor Igiehon | | | github.com/azghier1/Ai-Agent |
+| John Bramlet | Test suite T1 to T23 in `/tests/` (risk-based, every oracle cites a requirement, use-case step or ADR; found defects D1 to D3); `docs/p3/TEST_EVIDENCE.md`; `docs/p3/WORK_PLAN.md`; sections 0, 1 and 7; the P3 PDF build script and its final-mode checks; integrating teammates' merged sections; the demo recording and the assembled video | PR #13 (commit `554a9dd`, reviewed by Zaid) and PR #14 (commits `ef7c740`, `db02ed7`, `da7055a`, `9cd9632`, review by Zaid); integration commits `826e1ca`, `b89ad06`, `c86ee77`; reviewed Erik's PR #16 | github.com/azghier1/Ai-Agent |
+| Erik Sandoval | Section 2 (final scope and deferred requirements); Appendix B (clean-clone evidence); his section 8 and 9 entry | PR #16 (commits `3f5e456`, `389b3e5`, `026d7f6`, reviewed by John); reviewed Ahmad's PR #17 | github.com/azghier1/Ai-Agent |
+| Ahmad Zghier | Fix for defects D1 and D2 in `lms.py` (FR-05 ordering) and enabling tests T3 and T4; section 3 (implemented system and clean-clone instructions); his section 9 row; his section 8 entry was transcribed from his own recorded segment by John (`b89ad06`) | PR #17 (commits `307584a`, `89180f5`, `a8d2997`, `2808e78`, `8854fef`, reviewed by Erik); reviewed Zaid's PR #15 | github.com/azghier1/Ai-Agent |
+| Zaid Abusamra | Sections 4.1 to 4.4 (risk-based testing, partitions, results); his section 8 and 9 entry | PR #15 (commits `df288fc`, `529ebad`, reviewed by Ahmad); reviewed John's PRs #13 and #14 and Daniel's PR #18 | github.com/azghier1/Ai-Agent |
+| Daniel Habib | Section 5 (traceability matrix FR-01 to FR-08, QR-01 to QR-04, CON-01, CON-02 and gap analysis); section 6 (limitations, risks, next steps); Appendix C (repository map); his section 8 and 9 entry | PR #18 (commits `d36c641`, `aae24eb`, `170510d`, `471408b`, `5b4b3ac`, `11b991a`, `3e6556e`, `c06cdfa`, `464c5bf`, reviewed by Zaid); reviewed Omor's PR #19 (`750b3af`, `9431e6c`) | github.com/azghier1/Ai-Agent |
+| Omor Igiehon | Sections 4.5 to 4.7 (the two quality numbers, what the tests cannot catch, known defects); his section 8 and 9 entry | PR #19 (commits `7adaa99`, `4ca2f14`, review by Daniel); file placement and heading fixes made by John after that review, in `826e1ca` | github.com/azghier1/Ai-Agent |
 
 ## 0.3 Where our evidence lives
 
