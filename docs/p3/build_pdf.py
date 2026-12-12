@@ -109,11 +109,17 @@ def members_html() -> tuple[str, list[str]]:
         text = f.read_text()
         m8 = re.search(r"^## 8[^\n]*\n(.*?)(?=^## 9|\Z)", text, re.S | re.M)
         m9 = re.search(r"^## 9[^\n]*\n(.*)", text, re.S | re.M)
-        if m8:
-            entries.append(f"<h3>{name}</h3>" + md(m8.group(1).strip()))
-        if m9:
-            rows += [ln.strip() for ln in m9.group(1).splitlines()
-                     if ln.strip().startswith("|") and not re.match(r"^\|\s*-", ln.strip())]
+        text8 = m8.group(1).strip() if m8 else ""
+        rows9 = [ln.strip() for ln in (m9.group(1) if m9 else "").splitlines()
+                 if ln.strip().startswith("|") and not re.match(r"^\|\s*-", ln.strip())
+                 and not re.match(r"^\|\s*Member\s*\|", ln.strip(), re.I)]
+        if not text8:
+            missing.append(f"{name} (no section 8 text under '## 8 {name}')")
+        else:
+            entries.append(f"<h3>{name}</h3>" + md(text8))
+        if not rows9:
+            missing.append(f"{name} (no section 9 row under '## 9')")
+        rows += rows9
     table = "| Member | Tool and version | What it was used for | How the output was verified |\n|---|---|---|---|\n"
     html = ('<h1>8 Individual evidence</h1>' + "".join(entries)
             + '<h1>9 AI-use log</h1>' + md(table + "\n".join(rows)))
@@ -137,7 +143,7 @@ def main():
     for item in ORDER:
         if item == "@members":
             html, absent = members_html()
-            missing += [f"8-9 entry for {n}" for n in absent]
+            missing += [n if "(" in n else f"8-9 entry for {n}" for n in absent]
             body.append(html)
             continue
         parts = item if isinstance(item, list) else [item]
