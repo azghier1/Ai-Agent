@@ -103,7 +103,7 @@ class MoodleLMS:
                 "late": bool(submitted and due and sub.get("timemodified", 0) > due),
                 "missing": bool(not submitted and due and due < now),
             })
-        return out
+        return sorted(out, key=lambda a: (a["due_at"] is None, a["due_at"] or ""))
 
     def get_assignment(self, course_id: int, assignment_id: int):
         for a in self._assignments(course_id):

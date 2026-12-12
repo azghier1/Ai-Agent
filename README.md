@@ -1,6 +1,6 @@
 # LMS Study Assistant
 
-> **Team members: start with [ONBOARDING.md](ONBOARDING.md). The P2 plan and assignments are in [docs/p2/WORK_PLAN.md](docs/p2/WORK_PLAN.md).**
+> **Team members: start with [ONBOARDING.md](ONBOARDING.md). The P3 plan and assignments are in [docs/p3/WORK_PLAN.md](docs/p3/WORK_PLAN.md).**
 
 A command-line study assistant for **students**, connected to a self-hosted **Moodle** LMS. It uses Claude (`claude-opus-5-5`) to help a student stay organized and learn the material, using only that student's own data.
 
@@ -81,6 +81,18 @@ Students can chat from a bubble in the corner of every Moodle page.
 3. Sign in to Moodle as a student. A blue chat button appears at the bottom right of every page. It's hidden on the login page and for visitors who aren't signed in.
 
 **Prototype limits:** every chat uses the one student token in `.env`, so everyone who opens the bubble sees that student's data. Chats are kept in memory and cleared when the server restarts. For real students, the next step is LTI 1.3, so Moodle tells the assistant who is signed in. If teammates should use your server, set `AGENT_HOST=0.0.0.0` and point the script tag at your Tailscale address instead of `localhost`. Anyone who can reach the server uses your Anthropic API credits.
+
+## Running the tests
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+pytest                                                        # 26 pass, 3 expected failures (known defects D1-D3)
+pytest --cov=agent --cov=lms --cov=server --cov-branch --cov-report=term   # with coverage
+```
+
+The tests need no Moodle, no network and no API key: Moodle replies and Claude are stubbed. Each test's docstring
+names its ID (T1 to T23) and the requirement or design decision its expected result comes from. See
+`docs/p3/TEST_EVIDENCE.md`.
 
 ## Team access
 
